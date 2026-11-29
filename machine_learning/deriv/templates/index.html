@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deriv Market Learning Assistant</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0f1a;
+      --panel: #111827;
+      --panel-hover: #152033;
+      --border: #1e293b;
+      --border-light: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.12);
+      --red: #f43f5e;
+      --red-bg: rgba(244, 63, 94, 0.12);
+      --yellow: #eab308;
+      --yellow-bg: rgba(234, 179, 8, 0.12);
+      --blue: #60a5fa;
+      --blue-bg: rgba(96, 165, 250, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 24px 16px 40px;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .header-left h1 {
+      font-size: clamp(1.6rem, 4vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+
+    .header-left p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.25);
+    }
+
+    .dot.online {
+      background: var(--green);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+    }
+
+    /* Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--border-light);
+      background: var(--panel-hover);
+    }
+
+    .card h2 {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .value {
+      font-size: clamp(1.8rem, 4.5vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .signal {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .up { color: var(--green); }
+    .down { color: var(--red); }
+    .wait { color: var(--yellow); }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin-top: 6px;
+    }
+
+    /* Metrics inside cards */
+    .metric {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .metric:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .metric span {
+      color: var(--muted);
+    }
+
+    .metric strong {
+      font-weight: 600;
+    }
+
+    /* Chart card */
+    canvas {
+      width: 100%;
+      height: 180px;
+      display: block;
+      margin-top: 8px;
+      border-radius: 8px;
+    }
+
+    /* Table */
+    .table-card {
+      margin-top: 16px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th {
+      text-align: left;
+      padding: 12px 10px;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 13px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue);
+      border: 1px solid rgba(96, 165, 250, 0.25);
+    }
+
+    /* Notice */
+    .notice {
+      margin-top: 24px;
+      background: var(--yellow-bg);
+      border: 1px solid rgba(234, 179, 8, 0.25);
+      border-left: 4px solid var(--yellow);
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: #fde68a;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .notice strong {
+      color: #fef3c7;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+
+    footer code {
+      background: var(--panel);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      border: 1px solid var(--border);
+    }
+
+    .error {
+      color: var(--red);
+      font-size: 0.85rem;
+      margin-top: 8px;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 640px) {
+      body { padding: 16px 12px 32px; }
+      .card { padding: 16px; }
+      .value { font-size: 1.7rem; }
+      .signal { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="header-left">
+      <h1>Deriv Market Learning Assistant</h1>
+      <p>1HZ100V · 5-minute forecast · SQLite + Random Forest · Monitoring only</p>
+    </div>
+    <div class="status">
+      <span id="dot" class="dot"></span>
+      <span id="connection">Connecting…</span>
+    </div>
+  </header>
+
+  <!-- Top metrics -->
+  <section class="grid">
+    <article class="card">
+      <h2>Latest price</h2>
+      <div id="price" class="value">--</div>
+      <p id="updated" class="muted">Waiting for tick data</p>
+    </article>
+
+    <article class="card">
+      <h2>Machine-learning forecast</h2>
+      <div id="signal" class="signal wait">COLLECTING</div>
+      <p id="confidence" class="muted">Waiting for enough labelled examples</p>
+    </article>
+
+    <article class="card">
+      <h2>Saved market ticks</h2>
+      <div id="tick-count" class="value">0</div>
+      <p class="muted">Persisted in SQLite</p>
+    </article>
+
+    <article class="card">
+      <h2>Labelled training examples</h2>
+      <div id="labelled" class="value">0</div>
+      <p class="muted">Five-minute outcomes known</p>
+    </article>
+  </section>
+
+  <!-- Middle row -->
+  <section class="grid">
+    <article class="card">
+      <h2>Model evaluation</h2>
+      <div class="metric"><span>Holdout accuracy</span><strong id="accuracy">--</strong></div>
+      <div class="metric"><span>Balanced accuracy</span><strong id="balanced">--</strong></div>
+      <div class="metric"><span>Training examples</span><strong id="train-count">--</strong></div>
+      <div class="metric"><span>Test examples</span><strong id="test-count">--</strong></div>
+      <div class="metric"><span>Model status</span><strong id="model-status">Collecting data</strong></div>
+      <p id="evaluated" class="muted" style="margin-top:10px"></p>
+    </article>
+
+    <article class="card">
+      <h2>Prediction performance</h2>
+      <div class="value" id="live-accuracy" style="margin-bottom:4px">--</div>
+      <p class="muted" style="margin-bottom:14px">Accuracy of resolved live predictions</p>
+      <div class="metric"><span>Correct predictions</span><strong id="correct">0</strong></div>
+      <div class="metric"><span>Resolved predictions</span><strong id="resolved">0</strong></div>
+      <div class="metric"><span>Pending predictions</span><strong id="pending">0</strong></div>
+    </article>
+
+    <article class="card">
+      <h2>Recent price movement</h2>
+      <canvas id="chart" width="700" height="180"></canvas>
+      <p id="error" class="error"></p>
+    </article>
+  </section>
+
+  <!-- Predictions table -->
+  <section class="card table-card">
+    <h2>Recent model predictions</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Generated</th>
+            <th>Forecast</th>
+            <th>UP probability</th>
+            <th>Outcome</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="predictions">
+          <tr>
+            <td colspan="5" class="muted">No predictions yet. The model needs enough labelled history first.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="notice">
+    <strong>Important:</strong> Forecasts are experimental statistical estimates, not reliable trading signals. Holdout accuracy is historical and does not guarantee future performance. The model is trained on past data only; predictions are logged and checked after five minutes. This application does not place trades, connect to an account, or use real-money credentials.
+  </div>
+
+  <footer>
+    Ticks are collected from Deriv's public market-data WebSocket. Historical tick warm-up is requested when the app connects. Keep the app running to continue collecting data. Data is stored locally in <code>database/deriv.sqlite3</code>.
+  </footer>
+</main>
+
+<script>
+  const $ = id => document.getElementById(id);
+
+  function drawChart(values) {
+    const canvas = $('chart');
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width;
+    const h = canvas.height;
+
+    ctx.clearRect(0, 0, w, h);
+    if (!values || values.length < 2) return;
+
+    const min = Math.min(...values);
+    const max = Math.max(...values);
+    const range = max - min || 1;
+
+    // Soft gradient fill
+    const gradient = ctx.createLinearGradient(0, 0, 0, h);
+    gradient.addColorStop(0, 'rgba(34, 197, 94, 0.25)');
+    gradient.addColorStop(1, 'rgba(34, 197, 94, 0.02)');
+
+    ctx.beginPath();
+    values.forEach((v, i) => {
+      const x = 8 + i * (w - 16) / (values.length - 1);
+      const y = h - 12 - ((v - min) / range) * (h - 24);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+
+    // Close path for fill
+    ctx.lineTo(w - 8, h - 12);
+    ctx.lineTo(8, h - 12);
+    ctx.closePath();
+    ctx.fillStyle = gradient;
+    ctx.fill();
+
+    // Line
+    ctx.beginPath();
+    values.forEach((v, i) => {
+      const x = 8 + i * (w - 16) / (values.length - 1);
+      const y = h - 12 - ((v - min) / range) * (h - 24);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = '#22c55e';
+    ctx.lineWidth = 2.5;
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+  }
+
+  function fmtTime(epoch) {
+    return new Date(epoch * 1000).toLocaleTimeString();
+  }
+
+  async function refresh() {
+    try {
+      const [m, s, p] = await Promise.all(
+        ['/api/market', '/api/stats', '/api/predictions'].map(u =>
+          fetch(u, { cache: 'no-store' }).then(r => {
+            if (!r.ok) throw Error('API ' + r.status);
+            return r.json();
+          })
+        )
+      );
+
+      // Connection
+      $('connection').textContent = m.connected ? 'Connected' : 'Disconnected';
+      $('dot').classList.toggle('online', !!m.connected);
+
+      // Price
+      $('price').textContent = m.price ?? '--';
+      $('updated').textContent = m.updated_at
+        ? 'Last tick: ' + new Date(m.updated_at).toLocaleTimeString()
+        : 'Waiting for tick data';
+
+      // Signal
+      $('signal').textContent = m.signal || 'COLLECTING';
+      $('signal').className = 'signal ' + (m.signal || 'wait').toLowerCase();
+      $('confidence').textContent = m.probability_up == null
+        ? 'Waiting for a trained model'
+        : `UP ${m.probability_up}% · DOWN ${m.probability_down}%`;
+
+      // Counts
+      $('tick-count').textContent = (s.tick_count || 0).toLocaleString();
+      $('labelled').textContent = (s.labelled_samples || 0).toLocaleString();
+
+      // Model evaluation
+      const model = s.model || {};
+      $('accuracy').textContent = model.accuracy == null ? '--' : model.accuracy + '%';
+      $('balanced').textContent = model.balanced_accuracy == null ? '--' : model.balanced_accuracy + '%';
+      $('train-count').textContent = model.train_samples ?? '--';
+      $('test-count').textContent = model.test_samples ?? '--';
+      $('model-status').textContent = m.model_ready ? 'Trained' : 'Collecting data';
+      $('evaluated').textContent = model.evaluated_at
+        ? 'Evaluated: ' + new Date(model.evaluated_at).toLocaleString()
+        : '';
+
+      // Live performance
+      $('live-accuracy').textContent = s.accuracy == null ? '--' : s.accuracy + '%';
+      $('correct').textContent = s.correct || 0;
+      $('resolved').textContent = s.resolved || 0;
+      $('pending').textContent = Math.max(0, (s.total || 0) - (s.resolved || 0));
+
+      // Error + chart
+      $('error').textContent = m.error ? 'Deriv API: ' + m.error : '';
+      drawChart(m.history || []);
+
+      // Predictions table
+      $('predictions').innerHTML = p.length
+        ? p.map(x => `
+            <tr>
+              <td>${fmtTime(x.created_epoch)}</td>
+              <td class="${x.predicted_direction === 'UP' ? 'up' : 'down'}">
+                <strong>${x.predicted_direction}</strong>
+              </td>
+              <td>${(x.probability_up * 100).toFixed(1)}%</td>
+              <td>${x.actual_direction || '--'}</td>
+              <td><span class="pill">${x.resolved ? 'Resolved' : 'Pending'}</span></td>
+            </tr>
+          `).join('')
+        : '<tr><td colspan="5" class="muted">No predictions yet. The model needs enough labelled history first.</td></tr>';
+
+    } catch (e) {
+      $('connection').textContent = 'Dashboard error';
+      $('error').textContent = e.message;
+    }
+  }
+
+  refresh();
+  setInterval(refresh, 3000);
+</script>
+</body>
+</html>
