@@ -1,0 +1,25 @@
+[project]
+name = "pinger"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "kisiiunidev", email = "in170482626@kisiiuniversity.ac.ke" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "apscheduler>=3.11.3",
+    "flask>=3.1.3",
+]
+
+[project.scripts]
+pinger = "pinger:main"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.workspace]
+members = [
+    "pinger",
+]
