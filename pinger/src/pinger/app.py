@@ -7,6 +7,7 @@ from apscheduler.schedulers.background import BackgroundScheduler
 app = Flask(__name__)
 
 # Shared cache and a lock to prevent read/write collisions
+
 cache_lock = threading.Lock()
 cached_data = {
     "status": "initializing",
