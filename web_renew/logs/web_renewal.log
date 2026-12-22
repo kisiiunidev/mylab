@@ -1,8 +1,31 @@
 
 PythonAnywhere Playwright Runner
 -----------------------------------
-Started : 2026-12-15 00:10:02
-Ends    : 2027-01-14 00:10:02
+Started : 2026-12-22 00:10:01
+Ends    : 2027-01-21 00:10:01
+Username     : eliezerkenya
+Target page  : https://www.pythonanywhere.com/user/eliezerkenya/webapps/#tab_id_eliezerkenya_pythonanywhere_com
+
+Opening PythonAnywhere login page...
+Login page loaded: https://www.pythonanywhere.com/login/
+Filling credentials...
+Chromium closed.
+
+Traceback (most recent call last):
+  File "/home/server/Projects/web_renew/main.py", line 244, in <module>
+    main()
+    ~~~~^^
+  File "/home/server/Projects/web_renew/main.py", line 229, in main
+    login(page)
+    ~~~~~^^^^^^
+  File "/home/server/Projects/web_renew/main.py", line 108, in login
+    raise RuntimeError("Could not find login button")
+RuntimeError: Could not find login button
+
+PythonAnywhere Playwright Runner
+-----------------------------------
+Started : 2026-12-22 10:15:24
+Ends    : 2027-01-21 10:15:24
 Username     : eliezerkenya
 Target page  : https://www.pythonanywhere.com/user/eliezerkenya/webapps/#tab_id_eliezerkenya_pythonanywhere_com
 
@@ -14,7 +37,7 @@ Current URL: https://www.pythonanywhere.com/user/eliezerkenya/
 
 ============================================================
 Checking PythonAnywhere Web Apps page...
-2026-12-15 00:10:54
+2026-12-22 10:16:20
 ============================================================
 Looking for 'Run until 1 month from today' button...
 Found button using selector: input.btn.btn-warning.webapp_extend[value="Run until 1 month from today"]
@@ -25,8 +48,8 @@ Chromium closed.
 
 PythonAnywhere Playwright Runner
 -----------------------------------
-Started : 2026-12-19 00:10:01
-Ends    : 2027-01-18 00:10:01
+Started : 2026-12-22 10:23:30
+Ends    : 2027-01-21 10:23:30
 Username     : eliezerkenya
 Target page  : https://www.pythonanywhere.com/user/eliezerkenya/webapps/#tab_id_eliezerkenya_pythonanywhere_com
 
@@ -38,7 +61,127 @@ Current URL: https://www.pythonanywhere.com/user/eliezerkenya/
 
 ============================================================
 Checking PythonAnywhere Web Apps page...
-2026-12-19 00:10:51
+2026-12-22 10:24:14
+============================================================
+Looking for 'Run until 1 month from today' button...
+Found button using selector: input.btn.btn-warning.webapp_extend[value="Run until 1 month from today"]
+Button clicked successfully!
+Run button clicked successfully.
+
+Chromium closed.
+
+PythonAnywhere Playwright Runner
+-----------------------------------
+Started : 2026-12-22 10:25:15
+Ends    : 2027-01-21 10:25:15
+Username     : eliezerkenya
+Target page  : https://www.pythonanywhere.com/user/eliezerkenya/webapps/#tab_id_eliezerkenya_pythonanywhere_com
+
+Opening PythonAnywhere login page...
+Login page loaded: https://www.pythonanywhere.com/login/
+Filling credentials...
+Login submitted.
+Current URL: https://www.pythonanywhere.com/user/eliezerkenya/
+
+============================================================
+Checking PythonAnywhere Web Apps page...
+2026-12-22 10:25:58
+============================================================
+Looking for 'Run until 1 month from today' button...
+Found button using selector: input.btn.btn-warning.webapp_extend[value="Run until 1 month from today"]
+Button clicked successfully!
+Run button clicked successfully.
+
+Chromium closed.
+
+PythonAnywhere Playwright Runner
+-----------------------------------
+Started : 2026-12-22 12:13:34
+Ends    : 2027-01-21 12:13:34
+Username     : eliezerkenya
+Target page  : https://www.pythonanywhere.com/user/eliezerkenya/webapps/#tab_id_eliezerkenya_pythonanywhere_com
+
+Opening PythonAnywhere login page...
+Login page loaded: https://www.pythonanywhere.com/login/
+Filling credentials...
+Login submitted.
+Current URL: https://www.pythonanywhere.com/user/eliezerkenya/
+
+============================================================
+Checking PythonAnywhere Web Apps page...
+2026-12-22 12:14:20
+============================================================
+Looking for 'Run until 1 month from today' button...
+Found button using selector: input.btn.btn-warning.webapp_extend[value="Run until 1 month from today"]
+Button clicked successfully!
+Run button clicked successfully.
+
+Chromium closed.
+
+PythonAnywhere Playwright Runner
+-----------------------------------
+Started : 2026-12-22 12:18:28
+Ends    : 2027-01-21 12:18:28
+Username     : eliezerkenya
+Target page  : https://www.pythonanywhere.com/user/eliezerkenya/webapps/#tab_id_eliezerkenya_pythonanywhere_com
+
+Opening PythonAnywhere login page...
+Login page loaded: https://www.pythonanywhere.com/login/
+Filling credentials...
+Login submitted.
+Current URL: https://www.pythonanywhere.com/user/eliezerkenya/
+
+============================================================
+Checking PythonAnywhere Web Apps page...
+2026-12-22 12:19:07
+============================================================
+Looking for 'Run until 1 month from today' button...
+Found button using selector: input.btn.btn-warning.webapp_extend[value="Run until 1 month from today"]
+Button clicked successfully!
+Run button clicked successfully.
+
+Chromium closed.
+
+PythonAnywhere Playwright Runner
+-----------------------------------
+Started : 2026-12-22 12:22:26
+Ends    : 2027-01-21 12:22:26
+Username     : eliezerkenya
+Target page  : https://www.pythonanywhere.com/user/eliezerkenya/webapps/#tab_id_eliezerkenya_pythonanywhere_com
+
+Opening PythonAnywhere login page...
+Login page loaded: https://www.pythonanywhere.com/login/
+Filling credentials...
+Login submitted.
+Current URL: https://www.pythonanywhere.com/user/eliezerkenya/
+
+============================================================
+Checking PythonAnywhere Web Apps page...
+2026-12-22 12:23:05
+============================================================
+Looking for 'Run until 1 month from today' button...
+Found button using selector: input.btn.btn-warning.webapp_extend[value="Run until 1 month from today"]
+Button clicked successfully!
+Run button clicked successfully.
+
+Chromium closed.
+
+PythonAnywhere Playwright Runner
+-----------------------------------
+Started : 2026-12-22 12:30:43
+Ends    : 2027-01-21 12:30:43
+Username     : eliezerkenya
+Target page  : https://www.pythonanywhere.com/user/eliezerkenya/webapps/#tab_id_eliezerkenya_pythonanywhere_com
+
+Opening PythonAnywhere login page...
+Login page loaded: https://www.pythonanywhere.com/login/
+Filling credentials...
+Login submitted.
+Current URL: https://www.pythonanywhere.com/user/eliezerkenya/
+
+============================================================
+Checking PythonAnywhere Web Apps page...
+2026-12-22 12:31:24
 ============================================================
 Looking for 'Run until 1 month from today' button...
 Found button using selector: input.btn.btn-warning.webapp_extend[value="Run until 1 month from today"]

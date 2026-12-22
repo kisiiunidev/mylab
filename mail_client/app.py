@@ -4,7 +4,7 @@ from email.headerregistry import Address
 from pathlib import Path
 from time import strftime
 
-env_file = Path(__file__).parent / ".env"
+env_file = Path(__file__).parent / ".env" 
 for line in env_file.read_text().splitlines():
     if "=" in line and not line.startswith("#"):
         k, v = line.split("=", 1)
